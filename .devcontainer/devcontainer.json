@@ -2,5 +2,5 @@
   "name": "openfoam-les",
   "image": "opencfd/openfoam-default:2512",
   "remoteUser": "root",
-  "postCreateCommand": "apt-get update && apt-get install -y git python3-numpy python3-matplotlib"
+  "postCreateCommand": "apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y git python3-numpy python3-matplotlib"
 }
