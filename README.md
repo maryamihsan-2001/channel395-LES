@@ -23,6 +23,13 @@ Cs = 0.10 matches DNS better in the buffer layer and in u rms peak height.
 Cs = 0.17 is closer in Re_tau and the outer mean velocity.
 Both underpredict v and w rms.
 
+## Plots
+### Mean velocity
+![Mean velocity](compare_U.png)
+
+### RMS fluctuations
+![RMS fluctuations](compare_rms.png)
+
 ## Limitations
 - One coarse mesh, no grid independence study
 - Bulk velocity (0.1335 m/s, nu = 2e-5) is about 3% below the DNS-matched value
