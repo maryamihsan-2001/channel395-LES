@@ -15,13 +15,32 @@ with van Driest damping.
     python3 plot.py
 
 ## Results
-TODO: Re_tau, plots, and comparison with DNS (Moser, Kim and Moin, 1999)
+| Case | Re_tau |
+|---|---|
+| DNS (MKM) | 392 |
+| Cs = 0.17 | 367 |
+| Cs = 0.10 | FILL IN |
+
+![Mean velocity](compare_U.png)
+![RMS](compare_rms.png)
+
+Cs = 0.10 matches DNS better in the buffer layer and u rms peak height.
+Cs = 0.17 is closer in the outer mean velocity. Both underpredict v and w rms.
+
+## Study setup
+The Cs = 0.10 case started from the final base field, ran for 1000 s and was
+set to average from 300 s. It was interrupted and resumed from 800 s.
 
 ## Limitations
-TODO
+- One coarse mesh, no grid independence study
+- Shorter averaging for Cs = 0.10
+- Plotted rms values are resolved fluctuations only
+
+## Run order
+create_case.sh, run_study.sh, then plot.py and compare.py
+(needs numpy, matplotlib and the MKM chan395 data files)
 
 ## References and credits
-- The benchmark follows the classic channel flow case, also found in the
-  OpenFOAM channel395 tutorial
-- Moser, Kim and Moin (1999), Physics of Fluids 11, 943
-- Note any AI assistance used for the initial scripts
+-git add README.md run_study.sh .gitignore *.png
+git commit -m "Add Cs study, DNS comparison and results"
+git push
