@@ -23,6 +23,8 @@ Cs = 0.10 matches DNS better in the buffer layer and in u rms peak height.
 Cs = 0.17 is closer in Re_tau and the outer mean velocity.
 Both underpredict v and w rms.
 
+Re_tau = u_tau δ / ν (δ = 1, ν = 2e-5). The friction velocity u_tau is estimated from the mean streamwise velocity in the first cell next to each wall, averaged over both walls: u_tau = √(ν (U₁/y₁ + U_N/(2 − y_N)) / 2).
+
 ## Plots
 ### Mean velocity
 ![Mean velocity](compare_U.png)
