@@ -13,30 +13,32 @@ model with van Driest damping.
   averaging set to start at 300 s; interrupted and resumed from 800 s (average preserved, about 700 s in total)
 
 ## Results
-| Case | Re_tau |
-|---|---|
-| DNS (MKM) | 392 |
-| Cs = 0.17 | 367 |
-| Cs = 0.10 | 356 |
-
-![Mean velocity](compare_U.png)
-
-![RMS fluctuations](compare_rms.png)
+| Case | Ck | Re_tau | Error vs DNS |
+|---|---|---|---|
+| DNS (MKM) | - | 392 | - |
+| Cs ≈ 0.17 | 0.094 | 367 | -6.4% |
+| Cs ≈ 0.10 | 0.0471 | 356 | -9.2% |
 
 Cs = 0.10 matches DNS better in the buffer layer and in u rms peak height.
-Cs = 0.17 is closer in Re_tau and the outer mean velocity. Both underpredict v and w rms.
+Cs = 0.17 is closer in Re_tau and the outer mean velocity.
+Both underpredict v and w rms.
 
 ## Limitations
 - One coarse mesh, no grid independence study
-- Shorter averaging for Cs = 0.10
+- Bulk velocity (0.1335 m/s, nu = 2e-5) is about 3% below the DNS-matched value
+- Shorter averaging for Cs = 0.10 (about 5 eddy turnovers, versus about 7)
 - Plotted rms values are resolved fluctuations only
 
 ## Run
-1. `bash create_case.sh`
-2. `bash run_study.sh`
-3. `python3 plot.py` and `python3 compare.py`
+Requires OpenFOAM v2512, Python 3, numpy and matplotlib.
+Place the MKM files `chan395.means` and `chan395.reystress` in the main folder.
 
-Needs numpy, matplotlib and the MKM files chan395.means and chan395.reystress.
+```bash
+bash create_case.sh   # builds and runs the base case (takes a long time)
+bash run_study.sh     # runs the Cs = 0.10 study
+python3 plot.py
+python3 compare.py
+```
 
 ## References and credits
 - Moser, Kim and Mansour (1999), Physics of Fluids 11, 943 (DNS data)
