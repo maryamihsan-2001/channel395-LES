@@ -41,4 +41,3 @@ Needs numpy, matplotlib and the MKM files chan395.means and chan395.reystress.
 ## References and credits
 - Moser, Kim and Mansour (1999), Physics of Fluids 11, 943 (DNS data)
 - Benchmark follows the classic OpenFOAM channel395 case
-- Initial scripts and README draft were prepared with AI assistance (Claude)
